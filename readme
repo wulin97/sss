@@ -1,6 +1,8 @@
-Set-NetIPInterface -InterfaceAlias Ethernet -AddressFamily IPv4 -Dhcp Enabled -InterfaceMetric 500
-ipconfig /renew Ethernet
-ipconfig
+在动捕主机的管理员 PowerShell 里运行（就是你刚才那个蓝色窗口，只查看，不改东西），把结果拍给我：
 
 
-ipconfig | findstr /C:"adapter" /C:"IPv4" /C:"Mask" /C:"disconnected"
+netstat -ano -p udp | findstr ":1510 :1511"
+Get-NetConnectionProfile | Format-Table InterfaceAlias,NetworkCategory
+Get-NetFirewallRule -Direction Inbound -Enabled True | Where-Object DisplayName -match 'motive|optitrack|natnet' | Format-Table DisplayName,Action,Profile
+如果第一行里有 192.168.77.5:1510 或 0.0.0.0:1510，说明 Motive 在正常等连接，接着运行这条。它只放行你这台笔记本访问动捕的两个端口：
+New-NetFirewallRule -DisplayName "NatNet laptop 77.200" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 1510,1511 -RemoteAddress 192.168.77.200
