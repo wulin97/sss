@@ -11,3 +11,8 @@ New-NetFirewallRule -DisplayName "NatNet laptop 77.200" -Direction Inbound -Acti
 Get-NetAdapter | Format-Table Name,MacAddress,Status,LinkSpeed
 Get-NetFirewallProfile -PolicyStore ActiveStore | Format-Table Name,Enabled,AllowInboundRules,DefaultOutboundAction
 Get-NetFirewallRule -Enabled True -Action Block -PolicyStore ActiveStore | Format-Table DisplayName,Direction,Profile
+
+
+
+Set-NetConnectionProfile -InterfaceAlias "Ethernet 2" -NetworkCategory Private
+Get-NetConnectionProfile | Format-Table InterfaceAlias,NetworkCategory
