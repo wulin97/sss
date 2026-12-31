@@ -1,0 +1,3 @@
+Set-NetIPInterface -InterfaceAlias Ethernet -AddressFamily IPv4 -Dhcp Enabled -InterfaceMetric 500
+ipconfig /renew Ethernet
+ipconfig
