@@ -6,3 +6,8 @@ Get-NetConnectionProfile | Format-Table InterfaceAlias,NetworkCategory
 Get-NetFirewallRule -Direction Inbound -Enabled True | Where-Object DisplayName -match 'motive|optitrack|natnet' | Format-Table DisplayName,Action,Profile
 如果第一行里有 192.168.77.5:1510 或 0.0.0.0:1510，说明 Motive 在正常等连接，接着运行这条。它只放行你这台笔记本访问动捕的两个端口：
 New-NetFirewallRule -DisplayName "NatNet laptop 77.200" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 1510,1511 -RemoteAddress 192.168.77.200
+
+
+Get-NetAdapter | Format-Table Name,MacAddress,Status,LinkSpeed
+Get-NetFirewallProfile -PolicyStore ActiveStore | Format-Table Name,Enabled,AllowInboundRules,DefaultOutboundAction
+Get-NetFirewallRule -Enabled True -Action Block -PolicyStore ActiveStore | Format-Table DisplayName,Direction,Profile
